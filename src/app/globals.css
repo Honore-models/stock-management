@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   Design tokens
+   Primary: dark blue · Bar: warm amber · Butchery: muted burgundy
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-primary-50: #eef3fb;
+  --color-primary-100: #d9e3f5;
+  --color-primary-200: #b3c6ea;
+  --color-primary-300: #829fd8;
+  --color-primary-400: #4f74bf;
+  --color-primary-500: #2f54a3;
+  --color-primary-600: #1f3f86;
+  --color-primary-700: #17316c;
+  --color-primary-800: #112654;
+  --color-primary-900: #0b1b3f;
+  --color-primary-950: #07122b;
+
+  --color-bar-50: #fff8eb;
+  --color-bar-100: #feeac7;
+  --color-bar-500: #e88a12;
+  --color-bar-600: #c86f0b;
+  --color-bar-700: #a0540d;
+
+  --color-butchery-50: #fbf1f2;
+  --color-butchery-100: #f4dde0;
+  --color-butchery-500: #9b3646;
+  --color-butchery-600: #82293a;
+  --color-butchery-700: #6a2130;
+
+  --color-background: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-border: #e2e7ef;
+  --color-muted: #64748b;
+  --color-ink: #0f172a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Numeric inputs: no spinners, they get in the way on phones */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border-color: #d4d4d8 !important;
+    break-inside: avoid;
+  }
 }
